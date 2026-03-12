@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard • S-Mart</title>
+    <meta name="description" content="Manage products and view orders." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body data-page="admin">
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="page-loader__text">Loading dashboard…</div>
+    </div>
+
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="./index.html" aria-label="S-Mart Home">
+          <span class="brand__logo">S</span>
+          <span class="brand__text">S-Mart</span>
+        </a>
+
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <div class="nav__links" id="navLinks">
+          <a class="nav__link" href="./index.html">Home</a>
+          <a class="nav__link" href="./products.html">Products</a>
+          <a class="nav__link" href="./cart.html">Cart</a>
+          <a class="nav__link" href="./orders.html">Order History</a>
+          <a class="nav__link is-active" href="./admin.html">Admin Dashboard</a>
+          <a class="nav__link" href="./contact.html">Contact</a>
+        </div>
+
+        <div class="nav__actions">
+          <a class="icon-btn" href="./cart.html" aria-label="View cart">
+            <span class="badge" id="cartCount" aria-label="Cart items">0</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M6 6h15l-2 9H7L6 6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </a>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M21 12.4A8.5 8.5 0 0 1 11.6 3a7 7 0 1 0 9.4 9.4Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="section">
+        <div class="container">
+          <div class="section__head section__head--split">
+            <div>
+              <h1 class="section__title">Admin Dashboard</h1>
+              <p class="section__subtitle">
+                Manage products, update stock, and view orders (all saved in localStorage).
+              </p>
+            </div>
+            <div class="controls">
+              <button class="btn btn--primary" id="addProductBtn" type="button">
+                + Add Product
+              </button>
+              <button class="btn btn--ghost" id="resetDemoBtn" type="button">
+                Reset Demo Data
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-metrics">
+            <div class="metric">
+              <div class="metric__label">Total Products</div>
+              <div class="metric__value" id="metricProducts">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric__label">Total Orders</div>
+              <div class="metric__value" id="metricOrders">—</div>
+            </div>
+            <div class="metric">
+              <div class="metric__label">Recent Orders</div>
+              <div class="metric__value" id="metricRecent">—</div>
+            </div>
+          </div>
+
+          <div class="admin-grid">
+            <section class="card">
+              <div class="card__head">
+                <div>
+                  <div class="card__title">Products</div>
+                  <div class="muted small">Add, edit, delete, and update stock.</div>
+                </div>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="table" aria-label="Products table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Category</th>
+                      <th>Price</th>
+                      <th>Stock</th>
+                      <th>Rating</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminProducts"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card__head">
+                <div>
+                  <div class="card__title">Customer Orders</div>
+                  <div class="muted small">View order + customer details.</div>
+                </div>
+              </div>
+              <div class="orders orders--compact" id="adminOrders"></div>
+              <div class="empty" id="adminOrdersEmpty" hidden>
+                <div class="empty__icon">📭</div>
+                <div class="empty__title">No orders yet</div>
+                <div class="muted">Checkout once to populate orders.</div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer footer--mini">
+      <div class="container footer__bottom">
+        <span class="muted">© <span id="year"></span> S-Mart.</span>
+      </div>
+    </footer>
+
+    <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog class="modal" id="productModal" aria-label="Add or edit product">
+      <form class="modal__card" id="productForm" method="dialog">
+        <div class="modal__head">
+          <div>
+            <div class="modal__title" id="productModalTitle">Add Product</div>
+            <div class="muted small">Images are local SVG assets for demo.</div>
+          </div>
+          <button class="icon-btn" value="cancel" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6 6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal__body">
+          <div class="form__row">
+            <label class="label" for="pName">Product Name</label>
+            <input class="input" id="pName" required />
+          </div>
+          <div class="form__row">
+            <label class="label" for="pCategory">Category</label>
+            <select class="select" id="pCategory" required>
+              <option value="Biscuits & Cookies">Biscuits & Cookies</option>
+              <option value="Dairy Products">Dairy Products</option>
+              <option value="Snacks & Namkeen">Snacks & Namkeen</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Instant Foods">Instant Foods</option>
+              <option value="Breakfast Items">Breakfast Items</option>
+              <option value="Chocolates & Confectionery">Chocolates & Confectionery</option>
+              <option value="Personal Care">Personal Care</option>
+              <option value="Household Essentials">Household Essentials</option>
+              <option value="Ice Cream">Ice Cream</option>
+              <option value="Tea & Coffee">Tea & Coffee</option>
+              <option value="Packaged Juices">Packaged Juices</option>
+              <option value="Frozen Foods">Frozen Foods</option>
+              <option value="Cooking Essentials">Cooking Essentials</option>
+              <option value="Pickles & Sauces">Pickles & Sauces</option>
+              <option value="Spices & Masala">Spices & Masala</option>
+              <option value="Baby Care">Baby Care</option>
+              <option value="Health Drinks">Health Drinks</option>
+              <option value="Bread & Bakery">Bread & Bakery</option>
+              <option value="Cleaning Products">Cleaning Products</option>
+            </select>
+          </div>
+          <div class="form__row">
+            <label class="label" for="pPrice">Price (₹)</label>
+            <input class="input" id="pPrice" type="number" min="1" step="1" required />
+          </div>
+          <div class="form__row">
+            <label class="label" for="pStock">Stock Quantity</label>
+            <input class="input" id="pStock" type="number" min="0" step="1" required />
+          </div>
+          <div class="form__row">
+            <label class="label" for="pImage">Image</label>
+            <select class="select" id="pImage">
+              <option value="auto">Auto (generated)</option>
+              <option value="./assets/products/snack.svg">Snack (default)</option>
+              <option value="./assets/products/beverage.svg">Beverage</option>
+              <option value="./assets/products/dairy.svg">Dairy</option>
+              <option value="./assets/products/fruit.svg">Fruit</option>
+              <option value="./assets/products/household.svg">Household</option>
+            </select>
+          </div>
+          <div class="form__row">
+            <label class="label" for="pPopular">Popular product?</label>
+            <select class="select" id="pPopular">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+          <div class="divider"></div>
+          <div class="form__actions">
+            <button class="btn btn--primary" id="saveProductBtn" type="submit">
+              Save
+            </button>
+            <button class="btn btn--ghost" value="cancel" type="submit">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="orderModal" aria-label="Order details and delivery status">
+      <div class="modal__card" style="max-width: 500px;">
+        <div class="modal__head">
+          <div>
+            <div class="modal__title">Manage Order Delivery</div>
+            <div class="muted small">Update order status and view customer details.</div>
+          </div>
+          <button class="icon-btn" onclick="document.querySelector('#orderModal').close();" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6 6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal__body">
+          <div id="orderDetails" style="margin-bottom: 24px;"></div>
+
+          <div style="margin-bottom: 16px; padding: 16px; background: var(--color-bg-secondary); border-radius: 8px;">
+            <div style="margin-bottom: 16px;">
+              <label class="label" for="orderStatus">Delivery Status</label>
+              <select class="select" id="orderStatus">
+                <option value="pending">⏳ Pending - Ready to ship</option>
+                <option value="in-delivery">🚚 In Delivery - On the way</option>
+                <option value="delivered">✅ Delivered - Completed</option>
+              </select>
+            </div>
+            <button class="btn btn--primary" id="updateStatusBtn" type="button" style="width: 100%;">
+              Update Status
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
+

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S-Mart Convenience Store</title>
+    <meta
+      name="description"
+      content="S-Mart Convenience Store — Your Daily Needs in One Place."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/main.js"></script>z 
+  </head>
+  <body data-page="home">
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="page-loader__text">Loading S-Mart…</div>
+    </div>
+
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="./index.html" aria-label="S-Mart Home">
+          <span class="brand__logo">S</span>
+          <span class="brand__text">S-Mart</span>
+        </a>
+
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <div class="nav__links" id="navLinks">
+          <a class="nav__link is-active" href="./index.html">Home</a>
+          <a class="nav__link" href="./products.html">Products</a>
+          <a class="nav__link" href="./cart.html">Cart</a>
+          <a class="nav__link" href="./orders.html">Order History</a>
+          <a class="nav__link" href="./admin.html">Admin Dashboard</a>
+          <a class="nav__link" href="./contact.html">Contact</a>
+        </div>
+
+        <div class="nav__actions">
+          <a class="icon-btn" href="./products.html" aria-label="Search products">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M16.5 16.5 21 21"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </a>
+
+          <a class="icon-btn" href="./cart.html" aria-label="View cart">
+            <span class="badge" id="cartCount" aria-label="Cart items">0</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M6 6h15l-2 9H7L6 6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </a>
+
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              id="themeIcon"
+            >
+              <path
+                d="M21 12.4A8.5 8.5 0 0 1 11.6 3a7 7 0 1 0 9.4 9.4Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <div class="pill">
+              <span class="pill__dot"></span> Open daily • Fast delivery
+            </div>
+            <h1 class="hero__title">S-Mart Convenience Store</h1>
+            <p class="hero__subtitle">Your Daily Needs in One Place</p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="./products.html">Shop Now</a>
+            </div>
+            <div class="hero__stats">
+              <div class="stat">
+                <div class="stat__value" id="statProducts">—</div>
+                <div class="stat__label">Products</div>
+              </div>
+              <div class="stat">
+                <div class="stat__value">2–5 hrs</div>
+                <div class="stat__label">Delivery</div>
+              </div>
+              <div class="stat">
+                <div class="stat__value">4.6★</div>
+                <div class="stat__label">Avg Rating</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__art" aria-hidden="true">
+            <div class="hero-card">
+              <div class="hero-card__top">
+                <div class="hero-card__title">Today’s Picks</div>
+
+              </div>
+              <div class="hero-card__list" id="heroPicks"></div>
+              <div class="hero-card__bottom">
+                <a class="link" href="./products.html">Browse all products →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Popular Products</h2>
+            <p class="section__subtitle">Most-loved essentials picked by students.</p>
+          </div>
+          <div class="grid" id="popularGrid"></div>
+        </div>
+      </section>
+
+
+
+      <section class="section">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Categories</h2>
+            <p class="section__subtitle">Find what you need faster.</p>
+          </div>
+          <div class="categories">
+            <a class="cat" href="./products.html?category=Biscuits%20%26%20Cookies">
+              <span class="cat__icon">🍪</span>
+              <span class="cat__name">Biscuits &amp; Cookies</span>
+            </a>
+            <a class="cat" href="./products.html?category=Snacks%20%26%20Namkeen">
+              <span class="cat__icon">🍟</span>
+              <span class="cat__name">Snacks &amp; Namkeen</span>
+            </a>
+            <a class="cat" href="./products.html?category=Beverages">
+              <span class="cat__icon">🥤</span>
+              <span class="cat__name">Beverages</span>
+            </a>
+            <a class="cat" href="./products.html?category=Dairy%20Products">
+              <span class="cat__icon">🥛</span>
+              <span class="cat__name">Dairy Products</span>
+            </a>
+            <a class="cat" href="./products.html?category=Personal%20Care">
+              <span class="cat__icon">🧴</span>
+              <span class="cat__name">Personal Care</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tint">
+        <div class="container info-grid">
+          <div class="info">
+            <h2 class="section__title">Store Information</h2>
+            <p class="muted">
+              S-Mart is your one-stop convenience store for campus life — quality products and reliable delivery.
+            </p>
+            <div class="info__list">
+              <div class="info__row">
+                <span class="info__label">Opening hours</span>
+                <span class="info__value">Mon–Sun: 7:00 AM – 9:00 PM</span>
+              </div>
+              <div class="info__row">
+                <span class="info__label">Phone</span>
+                <span class="info__value">+91 94219 54899</span>
+              </div>
+              <div class="info__row">
+                <span class="info__label">Address</span>
+                <span class="info__value">Chapalgaon, Akkalkot Taluka,<br>Solapur District, Maharashtra – 413226,<br>India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-card__head">
+              <div>
+                <div class="map-card__title">Store Location</div>
+                <div class="muted small">Embedded map for demo</div>
+              </div>
+              <a class="link" href="./contact.html">Contact →</a>
+            </div>
+            <iframe
+              title="S-Mart Location"
+              class="map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=17.608131821507733,76.17940371383166&output=embed"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <div class="footer__brand">
+            <span class="brand__logo brand__logo--sm">S</span>
+            <span class="brand__text">S-Mart</span>
+          </div>
+          <p class="muted">
+            A college project e-commerce demo powered by Vanilla JavaScript and
+            localStorage.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer__title">Quick Links</div>
+          <div class="footer__links">
+            <a href="./products.html">Products</a>
+            <a href="./cart.html">Cart</a>
+            <a href="./orders.html">Order History</a>
+            <a href="./admin.html">Admin Dashboard</a>
+            <a href="./contact.html">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer__title">Contact</div>
+          <div class="footer__links">
+            <span class="muted">+91 94219 54899</span>
+            <span class="muted">support@smart-store.demo</span>
+            <span class="muted">Near Campus Main Road</span>
+          </div>
+        </div>
+      </div>
+      <div class="container footer__bottom">
+        <span class="muted">© <span id="year"></span> S-Mart. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

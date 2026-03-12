@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact • S-Mart</title>
+    <meta name="description" content="Contact S-Mart Convenience Store." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body data-page="contact">
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="page-loader__text">Loading contact…</div>
+    </div>
+
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="./index.html" aria-label="S-Mart Home">
+          <span class="brand__logo">S</span>
+          <span class="brand__text">S-Mart</span>
+        </a>
+
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <div class="nav__links" id="navLinks">
+          <a class="nav__link" href="./index.html">Home</a>
+          <a class="nav__link" href="./products.html">Products</a>
+          <a class="nav__link" href="./cart.html">Cart</a>
+          <a class="nav__link" href="./orders.html">Order History</a>
+          <a class="nav__link" href="./admin.html">Admin Dashboard</a>
+          <a class="nav__link is-active" href="./contact.html">Contact</a>
+        </div>
+
+        <div class="nav__actions">
+          <a class="icon-btn" href="./cart.html" aria-label="View cart">
+            <span class="badge" id="cartCount" aria-label="Cart items">0</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M6 6h15l-2 9H7L6 6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </a>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M21 12.4A8.5 8.5 0 0 1 11.6 3a7 7 0 1 0 9.4 9.4Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="section">
+        <div class="container">
+          <div class="section__head">
+            <h1 class="section__title">Contact</h1>
+            <p class="section__subtitle">Questions? Suggestions? Send a message.</p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="card">
+              <div class="card__head">
+                <div class="card__title">Store Details</div>
+                <div class="muted small">Use these for your project demo.</div>
+              </div>
+              <div class="info__list">
+                <div class="info__row">
+                  <span class="info__label">Phone</span>
+                  <span class="info__value">+91 94219 54899</span>
+                </div>
+                <div class="info__row">
+                  <span class="info__label">Address</span>
+                  <span class="info__value">Chapalgaon, Akkalkot Taluka,<br>Solapur District, Maharashtra – 413226,<br>India</span>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <iframe
+                title="S-Mart Location"
+                class="map map--sm"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=17.608131821507733,76.17940371383166&output=embed"
+              ></iframe>
+            </div>
+
+            <form class="card form" id="contactForm" novalidate>
+              <div class="card__head">
+                <div class="card__title">Contact Form</div>
+                <div class="muted small">Saved locally for demo (no backend).</div>
+              </div>
+              <div class="form__row">
+                <label class="label" for="cName">Name</label>
+                <input class="input" id="cName" name="name" required />
+                <div class="field-error" data-error-for="name"></div>
+              </div>
+              <div class="form__row">
+                <label class="label" for="cEmail">Email</label>
+                <input class="input" id="cEmail" name="email" type="email" required />
+                <div class="field-error" data-error-for="email"></div>
+              </div>
+              <div class="form__row">
+                <label class="label" for="cMsg">Message</label>
+                <textarea class="textarea" id="cMsg" name="message" rows="4" required></textarea>
+                <div class="field-error" data-error-for="message"></div>
+              </div>
+              <div class="form__actions">
+                <button class="btn btn--primary" type="submit">Send Message</button>
+                <a class="btn btn--ghost" href="./products.html">Shop</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer footer--mini">
+      <div class="container footer__bottom">
+        <span class="muted">© <span id="year"></span> S-Mart.</span>
+      </div>
+    </footer>
+
+    <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

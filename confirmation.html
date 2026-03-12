@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmed • S-Mart</title>
+    <meta name="description" content="S-Mart order confirmation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body data-page="confirmation">
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="page-loader__text">Fetching order…</div>
+    </div>
+
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="./index.html" aria-label="S-Mart Home">
+          <span class="brand__logo">S</span>
+          <span class="brand__text">S-Mart</span>
+        </a>
+
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <div class="nav__links" id="navLinks">
+          <a class="nav__link" href="./index.html">Home</a>
+          <a class="nav__link" href="./products.html">Products</a>
+          <a class="nav__link" href="./cart.html">Cart</a>
+          <a class="nav__link" href="./orders.html">Order History</a>
+          <a class="nav__link" href="./admin.html">Admin Dashboard</a>
+          <a class="nav__link" href="./contact.html">Contact</a>
+        </div>
+
+        <div class="nav__actions">
+          <a class="icon-btn" href="./cart.html" aria-label="View cart">
+            <span class="badge" id="cartCount" aria-label="Cart items">0</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M6 6h15l-2 9H7L6 6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </a>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M21 12.4A8.5 8.5 0 0 1 11.6 3a7 7 0 1 0 9.4 9.4Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="section">
+        <div class="container">
+          <div class="card confirm" id="confirmCard">
+            <div class="confirm__icon" aria-hidden="true">✅</div>
+            <h1 class="confirm__title">Order Placed Successfully</h1>
+            <p class="muted">
+              Estimated Delivery Time: <strong>2–5 hours</strong>
+            </p>
+
+            <div class="confirm__meta">
+              <div class="meta">
+                <div class="meta__label">Order ID</div>
+                <div class="meta__value" id="orderId">—</div>
+              </div>
+              <div class="meta">
+                <div class="meta__label">Total</div>
+                <div class="meta__value" id="orderTotal">—</div>
+              </div>
+              <div class="meta">
+                <div class="meta__label">Placed on</div>
+                <div class="meta__value" id="orderDate">—</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="confirm__list" id="orderItems"></div>
+
+            <div class="confirm__actions">
+              <a class="btn btn--primary" href="./products.html">Continue Shopping</a>
+              <a class="btn btn--ghost" href="./orders.html">View Order History</a>
+            </div>
+          </div>
+
+          <div class="empty" id="confirmMissing" hidden>
+            <div class="empty__icon">📦</div>
+            <div class="empty__title">Order not found</div>
+            <div class="muted">Place an order from checkout to see confirmation.</div>
+            <div class="empty__actions">
+              <a class="btn btn--primary" href="./products.html">Browse Products</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer footer--mini">
+      <div class="container footer__bottom">
+        <span class="muted">© <span id="year"></span> S-Mart.</span>
+      </div>
+    </footer>
+
+    <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
